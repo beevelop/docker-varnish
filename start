@@ -1,3 +1,5 @@
+#!/bin/sh
+set -e
 sed -i -e "s/{BACKEND_PORT}/${BACKEND_PORT}/" -e "s/{DISTRO}/${DISTRO}/" varnish.vcl
 
-varnishd -F -p default_ttl=3600 -p default_grace=3600 -s malloc,$VARNISH_CACHE_SIZE -f /opt/varnish.vcl
+exec varnishd -F -a :80 -p default_ttl=3600 -p default_grace=3600 -s malloc,$VARNISH_CACHE_SIZE -f /opt/varnish.vcl
